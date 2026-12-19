@@ -77,28 +77,65 @@ h1{font-size:clamp(40px,9vw,76px);line-height:.94;letter-spacing:-.065em;margin:
  </div>
  <p class="meta">Home-to-station travel is set to 15 minutes as an editable estimate. Change it to your actual travel time; leave time updates automatically.</p>
 </section>
-<section class="section card">
- <div class="row"><h2>2. Morning timeline</h2><span class="pill">Built around 05:34 train</span></div>
- <div class="field"><label for="wake">Wake-up</label><input id="wake" type="time" value="04:20"><span class="meta">Adjust if needed</span></div>
- <div class="field" style="margin-top:10px"><label for="stationTravel">Home → Momoyama Station</label><input id="stationTravel" type="number" min="1" max="90" value="15"><span class="meta">Minutes · edit this estimate</span></div>
- <div class="field" style="margin-top:10px"><label for="stationBuffer">Station buffer</label><input id="stationBuffer" type="number" min="5" max="30" value="10"><span class="meta">Minutes before departure</span></div>
- <div class="alert"><b>Calculated leave time:</b> <span id="leaveHomeTime">05:09</span>. This uses the editable travel estimate above and aims to reach Momoyama Station 10 minutes before the 05:34 train.</div>
- <div class="schedule" id="schedule">
-  <div class="slot"><div class="time" data-offset="0">04:20</div><div><b>Wake up</b><p>Wash up and get moving. Put your phone away after checking essentials.</p></div></div>
-  <div class="slot"><div class="time" data-offset="5">04:25</div><div><b>Get dressed</b><p>Travel clothes + warm layer. Keep match kit packed separately.</p></div></div>
-  <div class="slot"><div class="time" data-offset="20">04:40</div><div><b>Breakfast</b><p>Eat a familiar breakfast and drink some water.</p></div></div>
-  <div class="slot"><div class="time" data-offset="35">04:55</div><div><b>Final bag / phone check</b><p>Check cleats, uniform, water, IC card, phone and rain gear.</p></div></div>
-  <div class="slot"><div class="time" id="leaveHomeTimeRow">05:09</div><div><b>Leave home</b><p>Calculated from your home-to-station estimate and station buffer.</p></div></div>
-  <div class="slot"><div class="time" id="stationArrivalTime">05:24</div><div><b>Arrive at Momoyama Station</b><p>Be on the platform before the train arrives. Departure is 05:34.</p></div></div>
-  <div class="slot"><div class="time">05:34</div><div><b>JR train departs</b><p>Do not plan to arrive at the station at the departure minute.</p></div></div>
-  <div class="slot"><div class="time">07:03</div><div><b>Arrive at Koshien Station</b><p>Walk to the agreed meeting point; Gate 6 arrival estimate is around 07:10.</p></div></div>
-  <div class="slot"><div class="time">07:50</div><div><b>集合</b><p>Check in with the team.</p></div></div>
-  <div class="slot"><div class="time">10:00</div><div><b>KICK-OFF</b><p>Play smart, communicate and enjoy the match.</p></div></div>
+
+<section class="section card" id="packing">
+ <div class="row"><h2>3. 持ち物 · full match-day packing list</h2><span class="pill">Check every item</span></div>
+ <p class="meta">Pack tonight. Team-issued equipment and match rules take priority. Confirm specialist equipment with your coach.</p>
+ <div class="row" style="margin-top:12px"><b id="packCount">0 / 0 packed</b><span class="meta">Progress saves on this device</span></div>
+ <div class="progress"><div class="bar" id="packBar"></div></div>
+ <h3>🏈 Football kit</h3><div class="checklist">
+ <label class="item"><input type="checkbox"><span><b>Team jersey / game shirt</b><small>Correct uniform, if issued separately</small></span></label>
+<label class="item"><input type="checkbox"><span><b>Football pants / shorts</b><small>Required game bottoms</small></span></label>
+<label class="item"><input type="checkbox"><span><b>Cleats</b><small>Check soles and clean them</small></span></label>
+<label class="item"><input type="checkbox"><span><b>Long football socks</b><small>Bring a spare pair too</small></span></label>
+<label class="item"><input type="checkbox"><span><b>Mouthguard</b><small>Only if required by your team's rules</small></span></label>
+<label class="item"><input type="checkbox"><span><b>Football gloves</b><small>If you use them</small></span></label>
+<label class="item"><input type="checkbox"><span><b>Flag belt / flags</b><small>Only if players bring their own</small></span></label>
+<label class="item"><input type="checkbox"><span><b>Base layer / undershirt</b><small>Comfortable and permitted</small></span></label>
+<label class="item"><input type="checkbox"><span><b>Warm-up clothes</b><small>Tracksuit or team warm-up gear</small></span></label>
+<label class="item"><input type="checkbox"><span><b>Warm outer layer</b><small>Hoodie, fleece or jacket for before and after</small></span></label>
+<label class="item"><input type="checkbox"><span><b>Spare shirt and shorts</b><small>Dry change after the match</small></span></label>
+<label class="item"><input type="checkbox"><span><b>Spare socks</b><small>Especially useful if it rains</small></span></label>
  </div>
- <p class="meta">The 15-minute home-to-station figure is only a starting estimate. Change it to your actual travel time. The leave time updates automatically.</p>
+ <h3>🌧️ Weather &amp; wet-kit protection</h3><div class="checklist">
+ <label class="item"><input type="checkbox"><span><b>Rain jacket / waterproof outer layer</b><small>For travel and waiting; playing gear must follow team rules</small></span></label>
+<label class="item"><input type="checkbox"><span><b>Compact umbrella</b><small>For the journey; leave it safely with your bag before playing</small></span></label>
+<label class="item"><input type="checkbox"><span><b>Plastic bags / wet-kit bag</b><small>Separate wet or muddy clothes from dry belongings</small></span></label>
+<label class="item"><input type="checkbox"><span><b>Small towel</b><small>For rain, sweat and changing</small></span></label>
+<label class="item"><input type="checkbox"><span><b>Extra warm layer for the return trip</b><small>Keep it dry in a separate bag</small></span></label>
+ </div>
+ <h3>💧 Food &amp; hydration</h3><div class="checklist">
+ <label class="item"><input type="checkbox"><span><b>Water bottle</b><small>Fill before leaving; refill when possible</small></span></label>
+<label class="item"><input type="checkbox"><span><b>Sports drink / electrolyte drink</b><small>If you normally use one and your coach allows it</small></span></label>
+<label class="item"><input type="checkbox"><span><b>Easy-to-eat snack</b><small>For before or after play, following team timing</small></span></label>
+<label class="item"><input type="checkbox"><span><b>Breakfast</b><small>Eat a familiar breakfast before leaving</small></span></label>
+<label class="item"><input type="checkbox"><span><b>Post-match food / lunch money</b><small>Check whether the team has a meal plan</small></span></label>
+ </div>
+ <h3>🧼 Personal care &amp; comfort</h3><div class="checklist">
+ <label class="item"><input type="checkbox"><span><b>Deodorant</b><small>Optional, travel-size</small></span></label>
+<label class="item"><input type="checkbox"><span><b>Hand towel / tissues</b><small>Small pack for your bag</small></span></label>
+<label class="item"><input type="checkbox"><span><b>Hand sanitizer</b><small>Small bottle</small></span></label>
+<label class="item"><input type="checkbox"><span><b>Sunscreen</b><small>Useful even when cloudy</small></span></label>
+<label class="item"><input type="checkbox"><span><b>Lip balm</b><small>For cold or windy weather</small></span></label>
+<label class="item"><input type="checkbox"><span><b>Blister plasters / basic first-aid items</b><small>Tell a coach or adult if injured</small></span></label>
+<label class="item"><input type="checkbox"><span><b>Glasses case / contact lens supplies</b><small>If needed</small></span></label>
+<label class="item"><input type="checkbox"><span><b>Personal medication</b><small>Only what you normally use, with parent/guardian guidance</small></span></label>
+ </div>
+ <h3>📱 Travel &amp; essentials</h3><div class="checklist">
+ <label class="item"><input type="checkbox"><span><b>Phone</b><small>Charge tonight; keep secure during play</small></span></label>
+<label class="item"><input type="checkbox"><span><b>IC card / train ticket</b><small>Check balance before leaving</small></span></label>
+<label class="item"><input type="checkbox"><span><b>Wallet</b><small>Cash, transport backup and required ID</small></span></label>
+<label class="item"><input type="checkbox"><span><b>House keys</b><small>Keep in a zipped pocket</small></span></label>
+<label class="item"><input type="checkbox"><span><b>Portable charger + cable</b><small>Charge the power bank tonight</small></span></label>
+<label class="item"><input type="checkbox"><span><b>Team schedule / meeting details</b><small>Know the meeting point, coach contact and return plan</small></span></label>
+<label class="item"><input type="checkbox"><span><b>Emergency contact details</b><small>Know how to reach your parent/guardian and coach</small></span></label>
+<label class="item"><input type="checkbox"><span><b>Backpack / sports bag</b><small>Zip everything up; separate valuables from wet kit</small></span></label>
+ </div>
+ <div class="alert"><b>Before bed:</b> Put your uniform, cleats, socks, wallet, IC card and phone charger beside your packed bag. Check team-provided items, permitted equipment and required documents with your coach.</div>
 </section>
+
 <section class="section card">
- <h2>3. Before warm-up</h2>
+ <h2>4. Before warm-up</h2>
  <div class="checklist" id="fieldcheck">
   <label class="item"><input type="checkbox"><span><b>Check in with coach</b><small>Confirm role, schedule and any changes</small></span></label>
   <label class="item"><input type="checkbox"><span><b>Check the field conditions</b><small>Tell a coach if the surface seems slippery or unsafe</small></span></label>
